@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>🌸 Habit Tracker</title>
+  <style>
+    body {
+      background-color: #ffeaf4;
+      font-family: 'Comic Sans MS', cursive;
+      text-align: center;
+      padding: 2rem;
+      color: #d63384;
+      margin: 0;
+    }
+
+    h1 {
+      color: #ff69b4;
+      font-size: 3rem;
+      margin-bottom: 2rem;
+    }
+
+    .habit-list {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1.5rem;
+      max-width: 1000px;
+      margin: auto;
+    }
+
+    .habit {
+      background-color: #ffd6e8;
+      border: 2px solid #ffb6c1;
+      border-radius: 20px;
+      padding: 1.5rem 2rem;
+      font-size: 1.4rem;
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+      width: 220px;
+      position: relative;
+      text-align: left;
+      transition: transform 0.2s;
+    }
+
+    .habit:hover {
+      transform: scale(1.05);
+    }
+
+    .habit input[type="checkbox"] {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      transform: scale(1.4);
+      accent-color: #ff69b4;
+    }
+
+    footer {
+      margin-top: 2rem;
+      font-size: 1rem;
+      color: #cc397b;
+    }
+    .home-btn {
+  background-color: #ff69b4;
+  color: white;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 12px;
+  font-size: 1.2rem;
+  cursor: pointer;
+  margin-top: 2rem;
+  transition: background-color 0.2s ease;
+}
+
+.home-btn:hover {
+  background-color: #ff1493;
+}
+
+  </style>
+</head>
+<body>
+
+  <h1>🌸 My Daily Habits</h1>
+
+  <div class="habit-list">
+    <div class="habit">💧 Drink Water <input type="checkbox"></div>
+    <div class="habit">📖 Read for 15 mins <input type="checkbox"></div>
+    <div class="habit">🏃‍♀️ Exercise <input type="checkbox"></div>
+    <div class="habit">🧘 Meditate <input type="checkbox"></div>
+    <div class="habit">📵 Limit Screen Time <input type="checkbox"></div>
+    <div class="habit">🛏️ Sleep by 10 PM <input type="checkbox"></div>
+  </div>
+   </div>
+    <a href="index.html"><button class="home-btn">🏠 Go to Home</button></a>
+  </div>
+
+  <footer>✨ You're doing great! Keep it up! ✨</footer>
+
+</body>
+</html>

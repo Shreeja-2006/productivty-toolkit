@@ -1,0 +1,82 @@
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Comic Sans MS', cursive;
+  background-color: #fff0f5;
+  text-align: center;
+}
+
+header h1 {
+  font-size: 2rem;
+  color: #d63384;
+  padding: 1rem 0;
+  margin: 0;
+}
+
+.main-tools {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(2, auto);
+  gap: 1rem;
+  padding: 1rem 2rem;
+  max-width: 1000px;
+  margin: 0 auto;
+  box-sizing: border-box;
+  height: calc(100vh - 160px);
+  align-items: center;
+}
+
+.tool-card {
+  background-color: #ffeef5; /* Light pastel pink */
+  padding: 20px;
+  width: 220px;
+  height: 150px;
+  border-radius: 20px;
+  box-shadow: 0 10px 20px rgba(255, 105, 180, 0.25); /* Soft shadow */
+  text-align: center;
+  transition: transform 0.2s;
+}
+
+.tool-card h2 {
+  font-size: 1.2rem;
+  margin: 0.5rem 0;
+  color: #d63384;
+}
+
+.tool-card p {
+  font-size: 0.9rem;
+  margin: 0.5rem 0;
+  color: #a05278;
+}
+
+.tool-card button {
+  background-color: #ff69b4;
+  border: none;
+  padding: 8px 16px;
+  color: white;
+  border-radius: 12px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  margin-top: 0.5rem;
+  transition: 0.2s ease;
+}
+
+.tool-card button:hover {
+  background-color: #ff85c1;
+}
+
+footer {
+  font-size: 0.8rem;
+  color: #999;
+  padding: 0.5rem;
+  position: fixed;
+  width: 100%;
+  bottom: 0;
+  background-color: #ffe6f0;
+  border-top: 1px solid #ffc1dc;
+}
+.tool-card.small {
+  width: 220px;
+  height: 150px;
+  padding: 16px;
+}

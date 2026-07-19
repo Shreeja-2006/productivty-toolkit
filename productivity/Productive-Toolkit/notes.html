@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>📝 Notes</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      background-color: #fff0f5;
+      font-family: 'Comic Sans MS', cursive;
+      text-align: center;
+      padding: 2rem;
+    }
+
+    h1 {
+      color: #ff69b4;
+      font-size: 2.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    textarea {
+      width: 80%;
+      height: 150px;
+      border-radius: 12px;
+      border: 2px solid #ff69b4;
+      padding: 1rem;
+      font-size: 1.2rem;
+      background: #fff;
+      resize: none;
+    }
+
+    button {
+      background-color: #ff69b4;
+      color: white;
+      padding: 12px 24px;
+      border: none;
+      border-radius: 12px;
+      margin-top: 15px;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+
+    .note {
+      background-color: #ffe6f0;
+      border-radius: 20px;
+      margin: 1rem auto;
+      padding: 1.5rem;
+      width: 80%;
+      font-size: 1.2rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      position: relative;
+      word-wrap: break-word;
+      white-space: pre-wrap;
+    }
+
+    .delete {
+      position: absolute;
+      right: 16px;
+      top: 16px;
+      background: transparent;
+      border: none;
+      color: #ff1493;
+      font-weight: bold;
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <h1>📝 My Notes</h1>
+  <textarea id="noteInput" placeholder="Write your note here..."></textarea><br>
+  <button onclick="addNote()">Save Note</button>
+  <div id="notesContainer"></div>
+ </div>
+    <a href="index.html"><button class="home-btn">🏠 Go to Home</button></a>
+  </div>
+  <script>
+    function addNote() {
+      const input = document.getElementById('noteInput');
+      const text = input.value.trim();
+      if (text === '') return;
+
+      const noteBox = document.createElement('div');
+      noteBox.className = 'note';
+      noteBox.innerHTML = `<button class="delete" onclick="this.parentElement.remove()">×</button>${text}`;
+      document.getElementById('notesContainer').appendChild(noteBox);
+      input.value = '';
+    }
+  </script>
+</body>
+</html>

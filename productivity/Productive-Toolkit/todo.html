@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>To-Do List</title>
+  <style>
+    body {
+      background-color: #fff0f6;
+      font-family: "Comic Sans MS", cursive;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+
+    h1 {
+      font-size: 3rem;
+      color: #d63384;
+      margin-bottom: 20px;
+    }
+
+    .todo-container {
+      background-color: #ffeaf4;
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 0 30px rgba(255, 105, 180, 0.2);
+      width: 90%;
+      max-width: 500px;
+      text-align: center;
+    }
+
+    input[type="text"] {
+      width: 80%;
+      padding: 16px;
+      font-size: 1.5rem;
+      border: 2px solid #ff80ab;
+      border-radius: 10px;
+      outline: none;
+    }
+
+    button {
+      padding: 12px 24px;
+      font-size: 1.2rem;
+      margin-left: 10px;
+      background-color: #ff80ab;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #ff4081;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      margin-top: 20px;
+    }
+
+    li {
+      font-size: 1.5rem;
+      padding: 12px;
+      margin-bottom: 10px;
+      background-color: #ffffff;
+      border: 2px solid #ffb6c1;
+      border-radius: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    li.done {
+      text-decoration: line-through;
+      color: #aaa;
+    }
+
+    .delete-btn {
+      background-color: #ff1744;
+      padding: 8px 14px;
+      border: none;
+      border-radius: 8px;
+      color: white;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    .delete-btn:hover {
+      background-color: #d50000;
+    }
+   
+  </style>
+</head>
+<body>
+  <h1>📋 To-Do List</h1>
+  <div class="todo-container">
+    <input type="text" id="todoInput" placeholder="Add a task..." />
+    <button onclick="addTodo()">Add</button>
+    <ul id="todoList"></ul>
+  </div>
+   </div>
+    <a href="index.html"><button class="home-btn">🏠 Go to Home</button></a>
+  </div>
+
+  <script>
+    function addTodo() {
+      const input = document.getElementById("todoInput");
+      const text = input.value.trim();
+      if (text === "") return;
+
+      const li = document.createElement("li");
+      li.textContent = text;
+
+      li.onclick = () => li.classList.toggle("done");
+
+      const delBtn = document.createElement("button");
+      delBtn.textContent = "❌";
+      delBtn.className = "delete-btn";
+      delBtn.onclick = (e) => {
+        e.stopPropagation();
+        li.remove();
+      };
+
+      li.appendChild(delBtn);
+      document.getElementById("todoList").appendChild(li);
+
+      input.value = "";
+    }
+  </script>
+</body>
+</html>

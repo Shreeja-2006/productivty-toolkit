@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>💖 BMI Calculator</title>
+  <style>
+    body {
+      background-color: #fff0f5;
+      font-family: 'Comic Sans MS', cursive;
+      text-align: center;
+      padding: 2rem 1rem;
+    }
+
+    h1 {
+      color: #ff69b4;
+      font-size: 2.5rem;
+      margin-bottom: 2rem;
+    }
+
+    input {
+      padding: 12px;
+      margin: 10px;
+      border-radius: 12px;
+      border: 2px solid #ff69b4;
+      font-size: 1.2rem;
+      width: 250px;
+      text-align: center;
+      background-color: #fff;
+    }
+
+    button {
+      background-color: #ff69b4;
+      color: white;
+      padding: 12px 24px;
+      border: none;
+      border-radius: 12px;
+      font-size: 1.2rem;
+      cursor: pointer;
+      margin-top: 15px;
+    }
+
+    #result {
+      margin-top: 25px;
+      font-size: 1.3rem;
+      color: #d63384;
+      font-weight: bold;
+    }
+
+    .home-btn {
+      margin-top: 2rem;
+      background-color: #ffc0cb;
+      padding: 10px 20px;
+      font-size: 1rem;
+      border-radius: 10px;
+      border: none;
+      color: #fff;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <h1>💖 BMI Calculator</h1>
+  <input type="number" id="weight" placeholder="Weight (kg)">
+  <br>
+  <input type="number" id="height" placeholder="Height (cm)">
+  <br>
+  <button onclick="calculateBMI()">Calculate</button>
+  <div id="result"></div>
+
+  <a href="index.html"><button class="home-btn">🏠 Go to Home</button></a>
+
+  <script>
+    function calculateBMI() {
+      const weight = parseFloat(document.getElementById("weight").value);
+      const height = parseFloat(document.getElementById("height").value) / 100;
+
+      if (!weight || !height) {
+        document.getElementById("result").innerText = "Please enter valid details.";
+        return;
+      }
+
+      const bmi = (weight / (height * height)).toFixed(2);
+      let status = "";
+
+      if (bmi < 18.5) {
+        status = `Underweight 😕<br><small style='font-size:1rem;'>You're doing your best! Eat well and stay strong 💪</small>`;
+      } else if (bmi < 24.9) {
+        status = `Normal 😊<br><small style='font-size:1rem;'>You’re doing amazing! Keep shining and stay healthy 🌟</small>`;
+      } else if (bmi < 29.9) {
+        status = `Overweight 😐<br><small style='font-size:1rem;'>You're beautiful and strong! A little extra care goes a long way 💖</small>`;
+      } else {
+        status = `Obese 😟<br><small style='font-size:1rem;'>You are still worthy and loved 💕 Start slow and stay motivated—you got this! 🌈</small>`;
+      }
+
+      document.getElementById("result").innerHTML = `
+        Your BMI is <span style="color: #ff1493;">${bmi}</span><br>
+        Status: <span style="color: #ff1493;">${status}</span>`;
+    }
+  </script>
+</body>
+</html>

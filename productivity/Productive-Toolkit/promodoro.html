@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>🍅 Pomodoro Timer</title>
+  <style>
+    body {
+      background-color: #fff0f5;
+      font-family: 'Comic Sans MS', cursive;
+      text-align: center;
+      padding: 2rem;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      color: #ff69b4;
+    }
+
+    #timer {
+      font-size: 5rem;
+      margin: 2rem 0;
+      color: #d63384;
+    }
+
+    button {
+      padding: 0.8rem 2rem;
+      font-size: 1.2rem;
+      border-radius: 10px;
+      background-color: #ff69b4;
+      color: white;
+      border: none;
+      cursor: pointer;
+      margin: 0.5rem;
+    }
+
+    button:hover {
+      background-color: #ff85c1;
+    }
+  
+
+ #popup {
+  display: none;
+  margin-top: 2rem;
+  background: #fff0f5;
+  padding: 1rem 2rem;
+  border: 2px solid #ff69b4;
+  border-radius: 20px;
+  font-size: 1.5rem;
+  color: #d63384;
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+  text-align: center;
+}
+
+    #popup.show {
+      display: block;
+      animation: popup-bounce 0.5s ease;
+    }
+
+    @keyframes popup-bounce {
+      0% { transform: translate(-50%, -60%) scale(0.9); }
+      100% { transform: translate(-50%, -50%) scale(1); }
+    }
+
+  
+
+  </style>
+</head>
+<body>
+
+  <h1>🍅 Pomodoro Timer</h1>
+  <div id="timer">25:00</div>
+  <button onclick="startTimer()">Start</button>
+  <button onclick="resetTimer()">Reset</button>
+
+  <div id="popup">Pomodoro Complete! 🎉 Take a Break 💖</div>
+ </div>
+    <a href="index.html"><button class="home-btn">🏠 Go to Home</button></a>
+  </div>
+  <!-- Confetti CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <script>
+    let timer;
+    let timeLeft = 25 * 60; // 25 minutes
+
+    function updateDisplay() {
+      const minutes = Math.floor(timeLeft / 60).toString().padStart(2, '0');
+      const seconds = (timeLeft % 60).toString().padStart(2, '0');
+      document.getElementById('timer').textContent = `${minutes}:${seconds}`;
+    }
+
+    function startTimer() {
+      clearInterval(timer);
+      timer = setInterval(() => {
+        timeLeft--;
+        updateDisplay();
+        if (timeLeft <= 0) {
+          clearInterval(timer);
+          showCelebration();
+        }
+      }, 1000);
+    }
+
+    function resetTimer() {
+      clearInterval(timer);
+      timeLeft = 25 * 60;
+      updateDisplay();
+      document.getElementById('popup').classList.remove('show');
+    }
+
+    function showCelebration() {
+      document.getElementById('popup').classList.add('show');
+      confetti({
+        particleCount: 200,
+        spread: 100,
+        origin: { y: 0.6 }
+      });
+    }
+
+    updateDisplay(); // Initialize
+  </script>
+
+</body>
+</html>
